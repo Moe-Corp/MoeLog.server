@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Actions are pinned to a full commit SHA, not a tag, as in MoeLog.js.
+
+# A new push to the same PR makes the previous run worthless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Keep this name stable: the main ruleset requires this check by name, so
+    # renaming it would leave every PR waiting for a check that never arrives.
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # The same major as the bundled docker-compose.yml.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: moelog
+          POSTGRES_PASSWORD: moelog
+          POSTGRES_DB: moelog
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U moelog -d moelog"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+
+    env:
+      DATABASE_URL: postgres://moelog:moelog@localhost:5432/moelog
+      # Keeps the published default password out of the run, and the warning
+      # about it out of the log.
+      MOELOG_ADMIN_PASSWORD: ci-not-a-secret
+      NO_COLOR: '1'
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The version api/Dockerfile compiles the production binary with. Bump
+      # both together.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.0
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run typecheck
+
+      # The dashboard.
+      - run: bun run build
+
+      # Boot the API on the empty database, the path that breaks most often:
+      # preflight checks, migrations, first-boot bootstrap, then the port. The
+      # port only opens once all of that succeeded, so /health answering is the
+      # proof. The second boot runs the same against a database that is already
+      # migrated, which is what every restart and upgrade does.
+      - name: Boot against an empty Postgres, then again against a migrated one
+        working-directory: api
+        run: |
+          boot() {
+            # Bun itself, not `bun run start`: killing a script runner can leave
+            # the server behind, still holding the port for the next boot.
+            bun src/index.ts > "boot-$1.log" 2>&1 &
+            pid=$!
+            for _ in $(seq 1 30); do
+              if curl -fsS http://localhost:3000/health > /dev/null 2>&1; then
+                echo "boot $1: /health answers"
+                return 0
+              fi
+              if ! kill -0 "$pid" 2> /dev/null; then break; fi
+              sleep 1
+            done
+            echo "::error::boot $1: /health did not answer"
+            cat "boot-$1.log"
+            exit 1
+          }
+          stop() { kill "$pid"; wait "$pid" || true; }
+
+          boot first
+          cat boot-first.log
+
+          expected=$(jq '.entries | length' drizzle/pg/meta/_journal.json)
+          applied=$(psql "$DATABASE_URL" -tAc 'select count(*) from drizzle.__drizzle_migrations')
+          echo "migrations: $applied applied, $expected in drizzle/pg"
+          if [ "$applied" != "$expected" ]; then
+            echo "::error::$applied migrations applied, $expected expected"
+            exit 1
+          fi
+          stop
+
+          boot second
+          cat boot-second.log
+          stop
