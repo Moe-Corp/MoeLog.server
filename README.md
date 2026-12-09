@@ -379,4 +379,6 @@ quietly using a different database than the one someone configured is the worse 
 
 ## License
 
-[AGPL-3.0-only](LICENSE).
+[AGPL-3.0-only](LICENSE). The license covers the code, not the name: you can self-host
+MoeLog, but a hosted service or a fork needs a name of its own. See the
+[trademark policy](https://github.com/Moe-Corp/.github/blob/main/TRADEMARK.md).
