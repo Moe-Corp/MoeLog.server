@@ -30,15 +30,16 @@ internal network and it never changes.
 
 ## Before it can work
 
-The compose file pulls `ghcr.io/moe-corp/moelog-server-api` and `…-web`. Those images are built
-and pushed by [`.github/workflows/publish-images.yml`](../../.github/workflows/publish-images.yml)
-when a `v*` tag is pushed. So:
+The compose file pulls `ghcr.io/moe-corp/moelog-server-api` and `…-web`. The `Release` workflow
+([`.github/workflows/release.yml`](../../.github/workflows/release.yml)) builds and pushes both when
+a release pull request is merged (see [RELEASING.md](../../RELEASING.md)). So:
 
-1. Push the repository to `github.com/Moe-Corp/MoeLog.server`.
-2. Tag a release: `git tag v0.1.0 && git push --tags`.
-3. Make both packages **public** in the organisation's package settings — GHCR packages are
-   private by default, and a template nobody can pull is a template that does not work.
-4. Then open the pull request against `Dokploy/templates`.
+1. Merge a release pull request, so the images of the version this compose file names exist.
+2. Make both packages **public** in the organisation's package settings — GHCR packages are
+   private by default, and a template nobody can pull is a template that does not work. This is
+   needed once, after the first release.
+3. Then open the pull request against `Dokploy/templates`, with a stable version: alphas change
+   too often for a template.
 
-Bumping the version means three places at once: the image tags in `docker-compose.yml`, `version`
-in `meta.json`, and the git tag.
+Nobody bumps the version here by hand. The release pull request updates the image tags in
+`docker-compose.yml` and `version` in `meta.json` along with the rest of the repository.
