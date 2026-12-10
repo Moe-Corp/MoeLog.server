@@ -66,8 +66,9 @@ the file to `extra-files` in `release-please-config.json`.
 
 ## Things to know
 
-- **The release pull request does not run CI.** Pull requests opened with the workflow's own token
-  do not trigger other workflows, and the `main` ruleset requires `checks`. Merge it with
-  "bypass rules": it only touches versions and the changelog.
+- **The release pull request's CI waits for your approval.** It is opened by `github-actions[bot]`,
+  which counts as an outside contributor, and every outside pull request needs a maintainer to
+  approve its workflows. Open the pull request, choose "Approve workflows to run", and merge it
+  normally once `checks` passes. No need to bypass the ruleset.
 - **release-please marks every 0.x release as a pre-release on GitHub.** The release workflow
   removes that flag from stable versions and marks them as latest.
