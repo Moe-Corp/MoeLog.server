@@ -7,6 +7,7 @@
     },
     "api": {
       "name": "@moelog-server/api",
+      "version": "0.1.0-alpha.0",
       "dependencies": {
         "@elysiajs/cors": "^1.2.0",
         "drizzle-orm": "^0.45.3",
@@ -21,6 +22,7 @@
     },
     "web": {
       "name": "@moelog-server/web",
+      "version": "0.1.0-alpha.0",
       "devDependencies": {
         "@sveltejs/adapter-node": "^5.2.0",
         "@sveltejs/kit": "^2.15.0",

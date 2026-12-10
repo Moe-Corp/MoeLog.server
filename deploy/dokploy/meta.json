@@ -1,7 +1,7 @@
 {
   "id": "moelog",
   "name": "MoeLog",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.0",
   "description": "Self-hosted logs, errors and process health. A sidecar outside your application reports what an in-process SDK cannot: a blocked event loop, a SIGKILL, an app that never started.",
   "logo": "moelog.svg",
   "links": {
