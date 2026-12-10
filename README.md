@@ -91,7 +91,8 @@ Open <http://localhost:5174> while it runs: errors show up on their own, no relo
 | `bun run dev` | API and dashboard in parallel, on SQLite |
 | `bun run dev:api` / `dev:web` | Just one of them |
 | `bun run build` | Builds the dashboard (adapter-node) |
-| `bun run typecheck` | `tsc --noEmit` over the API |
+| `bun run typecheck` | `tsc --noEmit` over the API and `svelte-check` over the dashboard |
+| `bun run licenses` | Fails if a dependency is under a license AGPL-3.0 cannot include ([scripts/license-audit.ts](scripts/license-audit.ts)) |
 | `bun run db:generate` | Regenerates the migrations for **both** dialects after a schema change |
 | `bun run reset` | Wipes the local SQLite file and starts over |
 | `bun run up` / `down` / `logs` | `docker compose` shortcuts |
