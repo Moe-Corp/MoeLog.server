@@ -1,9 +1,9 @@
 # MoeLog server
 
-Ingest API and dashboard for MoeLog. **It will become its own repository**; it lives here while it
-is useful as a test environment for the SDK.
+Ingest API and dashboard for MoeLog. The SDKs that send it events live in
+[MoeLog.js](https://github.com/Moe-Corp/MoeLog.js).
 
-> **Status: alpha.** JWT sessions and manageable ingest keys. No projects, no multi-user. See
+> **Status: pre-1.0.** JWT sessions and manageable ingest keys. No projects, no multi-user. See
 > *What is missing*.
 
 ```mermaid
