@@ -23,6 +23,7 @@
   ],
   "packages": {
     ".": {
+      "release-as": "0.1.0",
       "package-name": "moelog-server",
       "extra-files": [
         { "type": "json", "path": "api/package.json", "jsonpath": "$.version" },
