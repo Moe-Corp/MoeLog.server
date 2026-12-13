@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0](https://github.com/Moe-Corp/MoeLog.server/compare/v0.1.0-alpha.1...v0.1.0) (2026-12-13)
+
+
+### Miscellaneous
+
+* release 0.1.0 ([#52](https://github.com/Moe-Corp/MoeLog.server/issues/52)) ([3832bad](https://github.com/Moe-Corp/MoeLog.server/commit/3832bad30834870860f331b27c236807a68fdbec))
+
 ## [0.1.0-alpha.1](https://github.com/Moe-Corp/MoeLog.server/compare/v0.1.0-alpha.0...v0.1.0-alpha.1) (2026-12-10)
 
 
