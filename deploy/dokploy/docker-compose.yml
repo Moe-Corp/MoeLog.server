@@ -1,4 +1,4 @@
-version: 0.1.0-alpha.1
+version: 0.1.0
 services:
   moelog-api:
     image: ghcr.io/moe-corp/moelog-server-api:0.1.0-alpha.0
